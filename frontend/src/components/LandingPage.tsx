@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ConstellationCanvas } from './ConstellationCanvas';
 import { GenZSimulator } from './GenZSimulator';
 import { LegalModal, LegalTab } from './LegalModal';
-import { Check, Copy, ExternalLink, Github, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, ShieldCheck, Zap, Cpu } from 'lucide-react';
+import { Check, Copy, ExternalLink, Mail, Phone, MapPin, ShieldCheck, Zap, Cpu } from 'lucide-react';
 import { highlightCode } from '../lib/markdown';
 
 interface LandingPageProps {
@@ -333,12 +333,12 @@ print(response.content)`,
             </div>
 
             {/* Right Column: Code Snippet Terminal with Prism Syntax Highlighting */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <div className="rounded-2xl border border-white/[0.09] bg-[#06060f]/90 backdrop-blur-2xl overflow-hidden shadow-2xl">
                 {/* Terminal Header */}
-                <div className="flex items-center justify-between px-5 py-3.5 bg-white/[0.02] border-b border-white/[0.06]">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 bg-white/[0.02] border-b border-white/[0.06]">
                   {/* Left: Window Controls + Endpoint */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                       <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
@@ -499,7 +499,7 @@ print(response.content)`,
                   className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.10] bg-white/[0.03] text-ash-gray hover:text-bone-white hover:border-electric-iris/40 hover:bg-electric-iris/10 transition-all"
                   aria-label="GitHub"
                 >
-                  <Github size={13} />
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                 </a>
                 <a
                   href="https://twitter.com/zorviktech"
@@ -508,7 +508,7 @@ print(response.content)`,
                   className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.10] bg-white/[0.03] text-ash-gray hover:text-bone-white hover:border-cyan/40 hover:bg-cyan/10 transition-all"
                   aria-label="Twitter"
                 >
-                  <Twitter size={13} />
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
                 </a>
                 <a
                   href="https://linkedin.com/company/zorvik-tech"
@@ -517,7 +517,7 @@ print(response.content)`,
                   className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.10] bg-white/[0.03] text-ash-gray hover:text-bone-white hover:border-electric-iris/40 hover:bg-electric-iris/10 transition-all"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin size={13} />
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
                 <a
                   href="https://instagram.com/zorviktech"
@@ -526,7 +526,7 @@ print(response.content)`,
                   className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.10] bg-white/[0.03] text-ash-gray hover:text-bone-white hover:border-saffron-spark/40 hover:bg-saffron-spark/10 transition-all"
                   aria-label="Instagram"
                 >
-                  <Instagram size={13} />
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                 </a>
               </div>
             </div>

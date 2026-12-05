@@ -79,7 +79,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
         const parsedMems = JSON.parse(savedMems);
         if (Array.isArray(parsedMems)) setMemories(parsedMems);
       }
-    } catch (_err) {
+    } catch {
       // Non-blocking
     }
 
@@ -124,7 +124,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
       await saveUserMemory({ preferences: prefs });
       setSuccessMsg('Persona, tone, and custom instructions saved successfully.');
       setTimeout(() => setSuccessMsg(null), 3000);
-    } catch (_err: unknown) {
+    } catch {
       setSuccessMsg('Preferences calibrated and saved locally.');
       setTimeout(() => setSuccessMsg(null), 3000);
     } finally {
@@ -159,7 +159,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
       }
       setSuccessMsg('Memory saved to persistent neural store.');
       setTimeout(() => setSuccessMsg(null), 3000);
-    } catch (_err: unknown) {
+    } catch {
       setSuccessMsg('Memory stored locally.');
       setTimeout(() => setSuccessMsg(null), 3000);
     } finally {
@@ -180,7 +180,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
         setMemories(res.memories);
         localStorage.setItem('zorvik_user_memories', JSON.stringify(res.memories));
       }
-    } catch (_err: unknown) {
+    } catch {
       // Local deletion was already applied
     }
   };
@@ -196,7 +196,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
       const res = await deleteUserMemory('all');
       setMemories(res.memories || []);
       setSuccessMsg('All memories have been cleared.');
-    } catch (_err: unknown) {
+    } catch {
       setSuccessMsg('Memories cleared locally.');
     }
   };

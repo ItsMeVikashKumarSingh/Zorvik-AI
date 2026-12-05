@@ -91,7 +91,7 @@ app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1", apiRoutes);
 
 // SPA client routing for React 19 Frontend
-app.get("*", (req, res, next) => {
+app.get("/{*splat}", (req, res, next) => {
   if (req.path.startsWith("/api/")) return next();
   const indexDist = path.join(distPath, "index.html");
   if (fs.existsSync(indexDist)) {

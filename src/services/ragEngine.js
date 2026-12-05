@@ -54,7 +54,7 @@ function chunkDocument(text, options = {}) {
 
   if (currentChunk.trim()) {
     chunks.push({
-      id: chunkId++,
+      id: chunkId,
       text: currentChunk.trim(),
       tokenEstimate: Math.ceil(currentChunk.length / 4),
     });

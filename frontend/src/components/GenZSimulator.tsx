@@ -129,7 +129,7 @@ export const GenZSimulator: React.FC = () => {
       </div>
 
       {/* Segmented Mode Selector Bar */}
-      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md mb-8 overflow-x-auto scrollbar-none w-fit max-w-full">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md mb-8 w-full sm:w-fit max-w-full">
         {MODES.map(mode => {
           const isActive = mode.id === activeMode.id;
           return (

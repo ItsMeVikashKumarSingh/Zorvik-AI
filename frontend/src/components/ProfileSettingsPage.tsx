@@ -84,7 +84,7 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({
         const parsedMems = JSON.parse(savedMems);
         if (Array.isArray(parsedMems)) setMemories(parsedMems);
       }
-    } catch (_err) {
+    } catch {
       // Non-blocking
     }
 
@@ -151,7 +151,7 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({
       await saveUserMemory({ preferences: prefs });
       localStorage.setItem('zorvik_user_prefs', JSON.stringify(prefs));
       setSuccessMsg('System instructions & preferences saved successfully.');
-    } catch (_err) {
+    } catch {
       setErrorMsg('Failed to save preferences.');
     } finally {
       setSavingPreferences(false);
@@ -181,7 +181,7 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({
       }
       setNewMemoryText('');
       setSuccessMsg('Neural memory successfully saved.');
-    } catch (_err) {
+    } catch {
       setErrorMsg('Failed to store memory.');
     } finally {
       setAddingMemory(false);
@@ -194,7 +194,7 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({
       const updated = memories.filter((m) => m.id !== id);
       setMemories(updated);
       localStorage.setItem('zorvik_user_memories', JSON.stringify(updated));
-    } catch (_err) {
+    } catch {
       setErrorMsg('Failed to delete memory.');
     }
   };
@@ -216,7 +216,7 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({
       a.download = `zorvik-conversations-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setSuccessMsg('Conversation history exported successfully.');
-    } catch (_e) {
+    } catch {
       setErrorMsg('Export failed.');
     }
   };

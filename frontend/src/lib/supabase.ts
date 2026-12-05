@@ -135,7 +135,7 @@ export async function saveUserPersonas(personas: unknown[]) {
   if (typeof window !== 'undefined') {
     try {
       localStorage.setItem('zorvik_custom_characters', JSON.stringify(personas));
-    } catch (_e) {
+    } catch {
       // Non-blocking
     }
   }
@@ -197,7 +197,7 @@ export async function saveUserWorkspaces(workspaces: unknown[]) {
   if (typeof window !== 'undefined') {
     try {
       localStorage.setItem('zorvik_project_workspaces', JSON.stringify(workspaces));
-    } catch (_e) {
+    } catch {
       // Non-blocking
     }
   }

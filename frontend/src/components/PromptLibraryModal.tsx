@@ -485,7 +485,7 @@ export const PromptLibraryModal: React.FC<PromptLibraryModalProps> = ({
     );
 
     let updated: CustomCharacter[];
-    let successMsg = 'Persona Created & Synced to Account!';
+    let successMsg: string;
 
     if (existingIndex >= 0) {
       // Update existing character in place

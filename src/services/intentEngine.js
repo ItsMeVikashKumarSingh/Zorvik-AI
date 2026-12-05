@@ -200,7 +200,7 @@ function buildSystemPrompt({
     else effectiveMode = "general";
   }
 
-  let modeInstruction = "";
+  let modeInstruction;
 
   if (isPersonaPrompt) {
     modeInstruction = `MODE DIRECTIVE (Character & Companion Immersion):

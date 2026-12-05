@@ -52,7 +52,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           (window as any).mermaid.run({
             nodes: Array.from(mermaidElements),
           });
-        } catch (_e) {
+        } catch {
           // Non-blocking diagram render error
         }
       }

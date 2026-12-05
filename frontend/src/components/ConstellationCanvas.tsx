@@ -726,8 +726,8 @@ export const ConstellationCanvas: React.FC = () => {
     // Inner Sculptural 'Z' Circuit
     for (let i = shieldCount; i < shieldCount + zCount; i++) {
       const t = (i - shieldCount) / zCount;
-      let zx = 0;
-      let zy = 0;
+      let zx;
+      let zy;
       if (t < 0.33) {
         // Top bar: left to right
         const u = t / 0.33;
@@ -934,7 +934,7 @@ export const ConstellationCanvas: React.FC = () => {
       let targetCenterX = isMobile ? width * 0.5 : width * 0.58;
       let targetCenterY = isMobile ? height * 0.32 : height * 0.48;
       let targetScaleFactor = isMobile ? 1.15 : 1.35;
-      let stageRotationY = 0;
+      let stageRotationY;
       let stageRotationX = 0;
 
       if (isMobile) {
