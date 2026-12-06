@@ -639,7 +639,7 @@ router.put("/plans/:id", async (req, res) => {
  */
 router.post("/circuit-breaker/toggle", async (req, res) => {
   const { provider, action } = req.body; // action: 'trip' | 'reset'
-  if (!provider || !["gemini", "groq", "cerebras", "mistral", "openrouter"].includes(provider)) {
+  if (!provider || !Object.prototype.hasOwnProperty.call(circuitBreaker.providers, provider)) {
     return res.status(400).json({ error: "Invalid provider name." });
   }
 

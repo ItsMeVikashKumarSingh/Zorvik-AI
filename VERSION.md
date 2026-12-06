@@ -1,5 +1,9 @@
 # Zorvik AI - Version Changelog
 
+## [1.0.14] - 2026-12-06
+### 11-Engine Circuit Breaker Toggle Alignment
+- Updated `POST /api/v1/admin/circuit-breaker/toggle` in `src/routes/admin.js` to validate against `Object.keys(circuitBreaker.providers)` instead of a hardcoded 5-provider list (`tests/circuitBreaker.test.js`: 1 passing suite).
+
 ## [1.0.13] - 2026-12-05
 ### Ecosystem Dependency Upgrade & Legacy Cleanup
 - Upgraded backend & frontend dependencies (express v5, vite v8, tailwindcss v4, framer-motion v14, marked v18), updated Express 5 wildcard route, replaced removed lucide-react brand icons, removed @types/dompurify stub, and resolved all ESLint errors and warnings.
