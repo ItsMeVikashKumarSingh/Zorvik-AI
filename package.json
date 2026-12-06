@@ -1,6 +1,6 @@
 {
   "name": "zorvik-ai",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "Zorvik AI \u2014 Standalone Free AI Platform & Multi-Tenant Microservice",
   "main": "server.js",
   "scripts": {

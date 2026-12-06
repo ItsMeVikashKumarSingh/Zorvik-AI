@@ -1,6 +1,10 @@
 # Zorvik AI - Version Changelog
 
 ## [1.0.14] - 2026-12-06
+### Vite Bundle Chunk-Splitting Optimization
+- Added `manualChunks` in `frontend/vite.config.ts` to split `react-core`, `ui`, `markdown`, `supabase`, and `vendor`, eliminating all Vite chunk-size warnings.
+
+## [1.0.14] - 2026-12-06
 ### 11-Engine Circuit Breaker Toggle Alignment
 - Updated `POST /api/v1/admin/circuit-breaker/toggle` in `src/routes/admin.js` to validate against `Object.keys(circuitBreaker.providers)` instead of a hardcoded 5-provider list (`tests/circuitBreaker.test.js`: 1 passing suite).
 

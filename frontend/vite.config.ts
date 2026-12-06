@@ -13,4 +13,20 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom')) return 'react-core';
+            if (id.includes('framer-motion') || id.includes('lucide-react')) return 'ui';
+            if (id.includes('katex') || id.includes('marked') || id.includes('dompurify'))
+              return 'markdown';
+            if (id.includes('@supabase')) return 'supabase';
+            return 'vendor';
+          }
+        },
+      },
+    },
+  },
 });
