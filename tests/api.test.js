@@ -14,8 +14,39 @@ const app = require("../server");
 let server;
 const TEST_PORT = 3199;
 const BASE_URL = `http://localhost:${TEST_PORT}/api/v1`;
+const originalFetch = globalThis.fetch;
 
 before(() => {
+  globalThis.fetch = async (input, init) => {
+    const url = typeof input === "string" ? input : input?.url || "";
+    if (url.startsWith(`http://localhost:${TEST_PORT}`) || url.startsWith(`http://127.0.0.1:${TEST_PORT}`)) {
+      return originalFetch(input, init);
+    }
+
+    const method = (init?.method || "GET").toUpperCase();
+    if (method === "POST") {
+      const ssePayload = url.includes("generativelanguage.googleapis.com")
+        ? 'data: {"candidates":[{"content":{"parts":[{"text":"Mocked Zorvik AI Gemini response."}]}}]}\n\n'
+        : 'data: {"choices":[{"delta":{"content":"Mocked Zorvik AI engineering response with TypeScript debounce."}}]}\n\ndata: [DONE]\n\n';
+      return new Response(ssePayload, {
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    }
+
+    if (url.includes("openrouter.ai/api/v1/models")) {
+      return new Response(JSON.stringify({ data: [] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response("<html><head><title>Zorvik Tech</title></head><body><p>Zorvik Tech AI platform.</p></body></html>", {
+      status: 200,
+      headers: { "Content-Type": "text/html" },
+    });
+  };
+
   return new Promise((resolve) => {
     server = http.createServer(app);
     server.listen(TEST_PORT, () => {
@@ -25,6 +56,7 @@ before(() => {
 });
 
 after(() => {
+  globalThis.fetch = originalFetch;
   return new Promise((resolve) => {
     server.close(() => {
       resolve();

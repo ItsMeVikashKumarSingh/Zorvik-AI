@@ -1,5 +1,9 @@
 # Zorvik AI - Version Changelog
 
+## [1.0.17] - 2026-12-13
+### Stabilize CI API Tests Against External Provider Outages
+- **Test Harness (`tests/api.test.js`)**: Stubbed external non-localhost `fetch` calls during the test suite with deterministic SSE/JSON/HTML responses so CI does not fail on third-party free-tier LLM provider outages (`401`/`404`/`405`).
+
 ## [1.0.16] - 2026-12-13
 ### Exclude Prism Language Grammars from Static Vendor Chunk
 - **Vite Chunking (`frontend/vite.config.ts`)**: Excluded `prismjs/components/*` from the static `vendor` chunk in `manualChunks` so dynamically imported Prism language grammars stay in separate async chunks and only execute after `globalThis.Prism` is initialized in `markdown.ts`.
