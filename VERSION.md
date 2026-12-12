@@ -1,5 +1,9 @@
 # Zorvik AI - Version Changelog
 
+## [1.0.16] - 2026-12-13
+### Exclude Prism Language Grammars from Static Vendor Chunk
+- **Vite Chunking (`frontend/vite.config.ts`)**: Excluded `prismjs/components/*` from the static `vendor` chunk in `manualChunks` so dynamically imported Prism language grammars stay in separate async chunks and only execute after `globalThis.Prism` is initialized in `markdown.ts`.
+
 ## [1.0.15] - 2026-12-13
 ### Fix Prism Bundle ReferenceError & Harden Storage Access
 - **Prism Global Initialization (`frontend/src/lib/markdown.ts`)**: Attached `Prism` to `globalThis` before dynamically importing Prism language grammars (`prism-javascript`, `prism-typescript`, `prism-python`, `prism-bash`, `prism-sql`, `prism-json`), resolving `Uncaught ReferenceError: Prism is not defined` in the Vite 8 / Rolldown `vendor` chunk.

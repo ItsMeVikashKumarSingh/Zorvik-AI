@@ -18,6 +18,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (/prismjs[\\/]components/.test(id)) return undefined;
             if (id.includes('react') || id.includes('react-dom')) return 'react-core';
             if (id.includes('framer-motion') || id.includes('lucide-react')) return 'ui';
             if (id.includes('katex') || id.includes('marked') || id.includes('dompurify'))

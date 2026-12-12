@@ -28,8 +28,9 @@
 - Costing must remain $0.
 
 ## 6. DESIGN & UI STANDARDS
-- Theme: Cyber-Elegant / Ultra-Futuristic.
-- Background: Deep Obsidian `#050510`, Primary: Purple `#9333ea`, Accent: Cyan `#22d3ee`.
+- Theme: Modern Minimalist Luxury with Warm Amber Accent.
+- Palette: Deep Charcoal (`#141416`) in Dark / Warm Alabaster (`#fbfbf9`) in Light, Warm Amber Accent (`#f59e0b`).
+- Centralized Theming: Colors are defined EXCLUSIVELY via globals.css theme tokens. Neon purple (`#9333ea`), cyan (`#22d3ee`), and hardcoded `#050510` are strictly forbidden.
 - Typography: Headers in Syncopate/Orbitron, Body in Inter/Geist.
 - Icons: Lucide icons exclusively (no emojis in buttons/system controls; natural emoji understanding in chat).
 - Glassmorphism 2.0 with subtle glow effects and high responsiveness (mobile, tablet, desktop).
