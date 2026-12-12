@@ -32,14 +32,23 @@ export function getSupabase(): SupabaseClient | null {
   return supabaseInstance;
 }
 
+let memoryGuestId: string | null = null;
+
 export function getOrCreateGuestId(): string {
   const KEY = 'zorvik_guest_id';
-  let guestId = localStorage.getItem(KEY);
-  if (!guestId) {
-    guestId = 'guest_' + crypto.randomUUID();
-    localStorage.setItem(KEY, guestId);
+  try {
+    let guestId = localStorage.getItem(KEY);
+    if (!guestId) {
+      guestId = 'guest_' + crypto.randomUUID();
+      localStorage.setItem(KEY, guestId);
+    }
+    return guestId;
+  } catch {
+    if (!memoryGuestId) {
+      memoryGuestId = 'guest_' + crypto.randomUUID();
+    }
+    return memoryGuestId;
   }
-  return guestId;
 }
 
 export async function getCurrentUser(): Promise<User | null> {

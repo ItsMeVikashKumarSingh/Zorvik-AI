@@ -1,5 +1,10 @@
 # Zorvik AI - Version Changelog
 
+## [1.0.15] - 2026-12-13
+### Fix Prism Bundle ReferenceError & Harden Storage Access
+- **Prism Global Initialization (`frontend/src/lib/markdown.ts`)**: Attached `Prism` to `globalThis` before dynamically importing Prism language grammars (`prism-javascript`, `prism-typescript`, `prism-python`, `prism-bash`, `prism-sql`, `prism-json`), resolving `Uncaught ReferenceError: Prism is not defined` in the Vite 8 / Rolldown `vendor` chunk.
+- **Storage Access Resilience (`frontend/src/lib/supabase.ts`)**: Wrapped `localStorage` access in `getOrCreateGuestId()` with `try/catch` and an in-memory fallback for browsers with strict tracking prevention or blocked storage.
+
 ## [1.0.14] - 2026-12-06
 ### Vite Bundle Chunk-Splitting Optimization
 - Added `manualChunks` in `frontend/vite.config.ts` to split `react-core`, `ui`, `markdown`, `supabase`, and `vendor`, eliminating all Vite chunk-size warnings.

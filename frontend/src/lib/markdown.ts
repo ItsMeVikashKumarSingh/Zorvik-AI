@@ -2,12 +2,20 @@ import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import katex from 'katex';
 import Prism from 'prismjs';
-import 'prismjs/components/prism-javascript';
-import 'prismjs/components/prism-typescript';
-import 'prismjs/components/prism-python';
-import 'prismjs/components/prism-bash';
-import 'prismjs/components/prism-sql';
-import 'prismjs/components/prism-json';
+
+// Ensure global Prism is initialized before loading language components (prevents Rollup/Rolldown hoisting ReferenceError)
+(globalThis as unknown as { Prism: typeof Prism }).Prism = Prism;
+
+void (async () => {
+  await import('prismjs/components/prism-javascript');
+  await Promise.all([
+    import('prismjs/components/prism-typescript'),
+    import('prismjs/components/prism-python'),
+    import('prismjs/components/prism-bash'),
+    import('prismjs/components/prism-sql'),
+    import('prismjs/components/prism-json'),
+  ]);
+})();
 
 // Configure marked options with Prism code syntax highlighting
 marked.setOptions({
