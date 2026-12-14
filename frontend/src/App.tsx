@@ -5,10 +5,11 @@ import { LegalPage, LegalPageType } from './components/LegalPage';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { ManagementLoginPage } from './components/admin/ManagementLoginPage';
 import { ProfileSettingsPage } from './components/ProfileSettingsPage';
+import { DocsPage } from './components/DocsPage';
 import { getSupabase, getOrCreateGuestId } from './lib/supabase';
 import { UserProfile } from './types';
 
-export type AppView = 'landing' | 'app' | 'manage' | 'manage-login' | 'settings' | LegalPageType;
+export type AppView = 'landing' | 'app' | 'docs' | 'manage' | 'manage-login' | 'settings' | LegalPageType;
 
 const getInitialView = (): AppView => {
   if (typeof window === 'undefined') return 'landing';
@@ -38,6 +39,9 @@ const getInitialView = (): AppView => {
   if (path === '/app' || path === '/chat' || path.startsWith('/app/')) {
     return 'app';
   }
+  if (path === '/docs' || path.startsWith('/docs/')) {
+    return 'docs';
+  }
   if (path === '/privacy') return 'privacy';
   if (path === '/terms') return 'terms';
   if (path === '/security') return 'security';
@@ -65,6 +69,8 @@ export const App: React.FC = () => {
         setCurrentView('settings');
       } else if (p === '/app' || p === '/chat' || p.startsWith('/app/')) {
         setCurrentView('app');
+      } else if (p === '/docs' || p.startsWith('/docs/')) {
+        setCurrentView('docs');
       } else if (p === '/privacy') {
         setCurrentView('privacy');
       } else if (p === '/terms') {
@@ -175,6 +181,11 @@ export const App: React.FC = () => {
     setCurrentView(type);
   };
 
+  const navigateToDocs = () => {
+    window.history.pushState({}, '', '/docs');
+    setCurrentView('docs');
+  };
+
   if (currentView === 'manage-login') {
     return (
       <ManagementLoginPage
@@ -226,9 +237,19 @@ export const App: React.FC = () => {
     );
   }
 
+  if (currentView === 'docs') {
+    return (
+      <DocsPage
+        onNavigateHome={navigateToLanding}
+        onLaunchApp={navigateToApp}
+      />
+    );
+  }
+
   return (
     <LandingPage
       onLaunchApp={navigateToApp}
+      onNavigateDocs={navigateToDocs}
       onNavigateLegal={navigateToLegal}
       onNavigateAdmin={navigateToManage}
     />

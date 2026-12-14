@@ -10,6 +10,7 @@ const path = require("path");
 
 const apiRoutes = require("./src/routes/api");
 const adminRoutes = require("./src/routes/admin");
+const { ZORVIK_AI_OPENAPI, ZORVIK_AI_LLM_TXT } = require("./src/docs/openapi");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -84,6 +85,15 @@ if (fs.existsSync(distPath)) {
   app.use(express.static(distPath));
 }
 app.use(express.static(path.join(__dirname)));
+
+// Public machine-readable API specs
+app.get("/openapi.json", (_req, res) => {
+  res.json(ZORVIK_AI_OPENAPI);
+});
+
+app.get(["/llm.txt", "/llms.txt"], (_req, res) => {
+  res.type("text/plain; charset=utf-8").send(ZORVIK_AI_LLM_TXT);
+});
 
 // Mount API routes
 app.use("/api/v1/manage", adminRoutes);

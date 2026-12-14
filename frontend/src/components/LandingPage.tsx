@@ -8,11 +8,17 @@ import { highlightCode } from '../lib/markdown';
 
 interface LandingPageProps {
   onLaunchApp: () => void;
+  onNavigateDocs?: () => void;
   onNavigateLegal?: (type: 'privacy' | 'terms' | 'security') => void;
   onNavigateAdmin?: () => void;
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onLaunchApp, onNavigateLegal, onNavigateAdmin }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({
+  onLaunchApp,
+  onNavigateDocs,
+  onNavigateLegal,
+  onNavigateAdmin,
+}) => {
   const [activeCodeTab, setActiveCodeTab] = useState<'curl' | 'js' | 'python'>('curl');
   const [copied, setCopied] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab | null>(null);
@@ -112,6 +118,15 @@ print(response.content)`,
             >
               Enterprise API
             </a>
+            {onNavigateDocs && (
+              <button
+                type="button"
+                onClick={onNavigateDocs}
+                className="px-3.5 py-1.5 rounded-lg hover:text-bone-white hover:bg-white/[0.04] transition-all cursor-pointer"
+              >
+                Docs
+              </button>
+            )}
           </nav>
 
           {/* Right Dark High-Contrast CTA Button */}
@@ -319,12 +334,21 @@ print(response.content)`,
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center gap-4">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                {onNavigateDocs && (
+                  <button
+                    type="button"
+                    onClick={onNavigateDocs}
+                    className="btn-dala-primary inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>Explore API Docs</span>
+                  </button>
+                )}
                 <a
                   href="https://zorviktech.com/contact"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-dala-primary inline-flex items-center gap-2"
+                  className="btn-dala-ghost inline-flex items-center gap-2"
                 >
                   <span>Contact Zorvik Tech</span>
                   <ExternalLink size={13} />
@@ -557,6 +581,17 @@ print(response.content)`,
                     Developer API
                   </a>
                 </li>
+                {onNavigateDocs && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={onNavigateDocs}
+                      className="hover:text-bone-white transition-colors cursor-pointer text-left"
+                    >
+                      API Documentation
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
 

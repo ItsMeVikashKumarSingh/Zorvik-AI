@@ -371,4 +371,20 @@ describe("Zorvik AI Admin Control Plane & Monetization Tests", () => {
     assert.ok(Array.isArray(data.logs));
     assert.ok(data.logs.length > 0);
   });
+
+  test("GET /openapi.json and GET /llm.txt should return sanitized public docs", async () => {
+    const rootBase = `http://localhost:${TEST_PORT}`;
+    const openapiRes = await fetch(`${rootBase}/openapi.json`);
+    assert.strictEqual(openapiRes.status, 200);
+    const spec = await openapiRes.json();
+    assert.strictEqual(spec.openapi, "3.0.3");
+    assert.ok(spec.paths["/api/v1/chat"]);
+    assert.strictEqual(spec.paths["/api/v1/admin/tenants"], undefined);
+
+    const llmRes = await fetch(`${rootBase}/llm.txt`);
+    assert.strictEqual(llmRes.status, 200);
+    const llmText = await llmRes.text();
+    assert.ok(llmText.includes("Zorvik AI"));
+    assert.ok(!llmText.includes("/api/v1/admin"));
+  });
 });

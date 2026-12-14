@@ -1,5 +1,10 @@
 # Zorvik AI - Version Changelog
 
+## [1.0.18] - 2026-12-14
+### Interactive `/docs` Portal, `/openapi.json` & `/llm.txt`
+- **Frontend `/docs` View (`frontend/src/components/DocsPage.tsx`, `frontend/src/data/ai-api-docs.ts`, `frontend/src/App.tsx`, `frontend/src/components/LandingPage.tsx`)**: Added searchable interactive developer documentation covering chat completion, SSE streaming, RAG attachments, prompt optimization, models, tenant verification, user/session memory, and media generation.
+- **Public Machine-Readable Specs (`src/docs/openapi.js`, `server.js`, `tests/api.test.js`)**: Added `GET /openapi.json`, `GET /llm.txt`, and `GET /llms.txt` sanitized of internal admin routes, with automated test coverage.
+
 ## [1.0.17] - 2026-12-13
 ### Stabilize CI API Tests Against External Provider Outages
 - **Test Harness (`tests/api.test.js`)**: Stubbed external non-localhost `fetch` calls during the test suite with deterministic SSE/JSON/HTML responses so CI does not fail on third-party free-tier LLM provider outages (`401`/`404`/`405`).
